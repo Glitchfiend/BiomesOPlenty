@@ -32,6 +32,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 public class SpiderEggBlock extends Block
 {
@@ -78,9 +79,9 @@ public class SpiderEggBlock extends Block
     }
 
     @Override
-    public void spawnAfterBreak(BlockState p_54188_, ServerLevel level, BlockPos p_54190_, ItemStack p_54191_, boolean p_222953_)
+    protected void spawnAfterBreak(BlockState p_54188_, ServerLevel level, BlockPos p_54190_, ItemStack p_54191_, boolean p_222953_, @Nullable Entity entity)
     {
-        super.spawnAfterBreak(p_54188_, level, p_54190_, p_54191_, p_222953_);
+        super.spawnAfterBreak(p_54188_, level, p_54190_, p_54191_, p_222953_, entity);
         HolderLookup.RegistryLookup<Enchantment> registrylookup = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         if (level.getGameRules().get(GameRules.BLOCK_DROPS) && EnchantmentHelper.getItemEnchantmentLevel(registrylookup.getOrThrow(Enchantments.SILK_TOUCH), p_54191_) == 0)
         {

@@ -11,17 +11,12 @@ import glitchcore.util.BlockHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.*;
 import java.util.logging.Logger;
@@ -35,26 +30,6 @@ public class ModVanillaCompat
 {
     public static void setup()
     {
-        //Dispenser Behavior
-        DispenseItemBehavior dispenseBucketBehavior = new DefaultDispenseItemBehavior() {
-            private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
-
-            public ItemStack execute(BlockSource p_123561_, ItemStack p_123562_) {
-                DispensibleContainerItem dispensiblecontaineritem = (DispensibleContainerItem)p_123562_.getItem();
-                BlockPos blockpos = p_123561_.pos().relative(p_123561_.state().getValue(DispenserBlock.FACING));
-                Level level = p_123561_.level();
-                if (dispensiblecontaineritem.emptyContents((Player)null, level, blockpos, (BlockHitResult)null)) {
-                    dispensiblecontaineritem.checkExtraContent((Player)null, level, p_123562_, blockpos);
-                    return new ItemStack(Items.BUCKET);
-                } else {
-                    return this.defaultDispenseItemBehavior.dispense(p_123561_, p_123562_);
-                }
-            }
-        };
-
-        DispenserBlock.registerBehavior(BOPItems.BLOOD_BUCKET, dispenseBucketBehavior);
-        DispenserBlock.registerBehavior(BOPItems.LIQUID_NULL_BUCKET, dispenseBucketBehavior);
-
         //Flammability
         registerFlammable(BOPBlocks.FLOWERING_OAK_LEAVES, 30, 60);
         registerFlammable(BOPBlocks.CYPRESS_LEAVES, 30, 60);

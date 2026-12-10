@@ -1,6 +1,7 @@
 {
   "pack": {
     "description": "Resources used for Biomes O' Plenty",
-    "pack_format": 46
+    "min_format": 104,
+    "max_format": 129
   }
 }

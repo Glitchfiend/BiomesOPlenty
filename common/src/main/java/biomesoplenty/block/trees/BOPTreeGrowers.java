@@ -36,7 +36,7 @@ public class BOPTreeGrowers
 
     private static TreeGrower register(String name, float secondaryChance, Optional<ResourceKey<Feature>> megaTree, Optional<ResourceKey<Feature>> secondaryMegaTree, Optional<ResourceKey<Feature>> tree, Optional<ResourceKey<Feature>> secondaryTree, Optional<ResourceKey<Feature>> flowers, Optional<ResourceKey<Feature>> secondaryFlowers)
     {
-        return new TreeGrower(String.format("%s:%s", BOPAPI.MOD_ID, name),
+        return new TreeGrower(
                 weighted(tree, secondaryTree, secondaryChance),
                 weighted(megaTree, secondaryMegaTree, secondaryChance),
                 weighted(flowers, secondaryFlowers, secondaryChance),
@@ -45,7 +45,7 @@ public class BOPTreeGrowers
 
     private static TreeGrower register(String name, WeightedList<ResourceKey<Feature>> trees, WeightedList<ResourceKey<Feature>> megaTrees, WeightedList<ResourceKey<Feature>> flowers, Optional<ResourceKey<Feature>> tree)
     {
-        return new TreeGrower(String.format("%s:%s", BOPAPI.MOD_ID, name),
+        return new TreeGrower(
                 trees,
                 megaTrees,
                 flowers,

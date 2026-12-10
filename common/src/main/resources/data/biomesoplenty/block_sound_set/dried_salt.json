@@ -1,0 +1,8 @@
+{
+  "break_sound": "minecraft:block.gravel.break",
+  "fall_sound": "minecraft:block.gravel.fall",
+  "hit_sound": "minecraft:block.gravel.hit",
+  "pitch": 0.5,
+  "place_sound": "minecraft:block.gravel.place",
+  "step_sound": "minecraft:block.gravel.step"
+}

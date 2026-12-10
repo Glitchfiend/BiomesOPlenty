@@ -14,13 +14,13 @@ public class ModClientFabric
 {
     public static void setup()
     {
-        FluidRenderingRegistry.register(BOPFluids.BLOOD, BOPFluids.FLOWING_BLOOD, new FluidModel.Unbaked(
+        FluidRenderingRegistry.register(BOPFluids.BLOOD, new FluidModel.Unbaked(
                 new Material(Identifier.parse("biomesoplenty:block/blood_still")),
                 new Material(Identifier.parse("biomesoplenty:block/blood_flow")),
                 new Material(Identifier.parse("biomesoplenty:block/blood_underwater")),
                 null));
 
-        FluidRenderingRegistry.register(BOPFluids.LIQUID_NULL, BOPFluids.FLOWING_LIQUID_NULL, new FluidModel.Unbaked(
+        FluidRenderingRegistry.register(BOPFluids.LIQUID_NULL, new FluidModel.Unbaked(
                 new Material(Identifier.parse("biomesoplenty:block/liquid_null_still")),
                 new Material(Identifier.parse("biomesoplenty:block/liquid_null_flow")),
                 new Material(Identifier.parse("biomesoplenty:block/liquid_null_underwater")),

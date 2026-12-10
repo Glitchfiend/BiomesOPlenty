@@ -5,12 +5,13 @@
 package biomesoplenty.api.block;
 
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 
 public class BOPFluids
 {
+    public static FlowingFluid BLOOD;
+    @Deprecated
     public static FlowingFluid FLOWING_BLOOD;
-    public static Fluid BLOOD;
+    public static FlowingFluid LIQUID_NULL;
+    @Deprecated
     public static FlowingFluid FLOWING_LIQUID_NULL;
-    public static Fluid LIQUID_NULL;
 }

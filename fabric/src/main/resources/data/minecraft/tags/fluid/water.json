@@ -2,8 +2,6 @@
   "replace": false,
   "values": [
     "biomesoplenty:blood",
-    "biomesoplenty:flowing_blood",
-	"biomesoplenty:liquid_null",
-    "biomesoplenty:flowing_liquid_null"
+    "biomesoplenty:liquid_null"
   ]
 }

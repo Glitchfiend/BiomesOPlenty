@@ -12,6 +12,7 @@ import biomesoplenty.core.BiomesOPlenty;
 import biomesoplenty.item.StringyCobwebBlockItem;
 import biomesoplenty.worldgen.BOPMaterialRuleData;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -45,8 +46,8 @@ public class ModItems
 
         ROSE_QUARTZ_CHUNK = registerItem(func, "rose_quartz_chunk", Item::new, new Item.Properties().trimMaterial(ModTrimMaterials.ROSE_QUARTZ));
         MUSIC_DISC_WANDERER = registerItem(func, "music_disc_wanderer", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).jukeboxPlayable(ModJukeboxSongs.WANDERER));
-        BLOOD_BUCKET = registerItem(func, "blood_bucket", (properties) -> new BucketItem(BOPFluids.BLOOD, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
-        LIQUID_NULL_BUCKET = registerItem(func, "liquid_null_bucket", (properties) -> new BucketItem(BOPFluids.LIQUID_NULL, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
+        BLOOD_BUCKET = registerItem(func, "blood_bucket", (properties) -> new BucketItem(BOPFluids.BLOOD, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+        LIQUID_NULL_BUCKET = registerItem(func, "liquid_null_bucket", (properties) -> new BucketItem(BOPFluids.LIQUID_NULL, properties), new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 
         ORIGIN_OAK_SIGN = registerBlock(func, BOPBlocks.ORIGIN_OAK_SIGN, (block, properties) -> new StandingAndWallBlockItem(block, BOPBlocks.ORIGIN_OAK_WALL_SIGN, Direction.DOWN, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText());
         ORIGIN_OAK_HANGING_SIGN = registerBlock(func, BOPBlocks.ORIGIN_OAK_HANGING_SIGN, (block, properties) -> new HangingSignItem(block, BOPBlocks.ORIGIN_OAK_WALL_HANGING_SIGN, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText());
@@ -77,34 +78,34 @@ public class ModItems
         EMPYREAL_SIGN = registerBlock(func, BOPBlocks.EMPYREAL_SIGN, (block, properties) -> new StandingAndWallBlockItem(block, BOPBlocks.EMPYREAL_WALL_SIGN, Direction.DOWN, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText());
         EMPYREAL_HANGING_SIGN = registerBlock(func, BOPBlocks.EMPYREAL_HANGING_SIGN, (block, properties) -> new HangingSignItem(block, BOPBlocks.EMPYREAL_WALL_HANGING_SIGN, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText());
 
-        ORIGIN_OAK_BOAT = registerItem(func, "origin_oak_boat", (properties) -> new BoatItem(BOPEntities.ORIGIN_OAK_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        ORIGIN_OAK_CHEST_BOAT = registerItem(func, "origin_oak_chest_boat", (properties) -> new BoatItem(BOPEntities.ORIGIN_OAK_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        FIR_BOAT = registerItem(func, "fir_boat", (properties) -> new BoatItem(BOPEntities.FIR_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        FIR_CHEST_BOAT = registerItem(func, "fir_chest_boat", (properties) -> new BoatItem(BOPEntities.FIR_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        PINE_BOAT = registerItem(func, "pine_boat", (properties) -> new BoatItem(BOPEntities.PINE_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        PINE_CHEST_BOAT = registerItem(func, "pine_chest_boat", (properties) -> new BoatItem(BOPEntities.PINE_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        MAPLE_BOAT = registerItem(func, "maple_boat", (properties) -> new BoatItem(BOPEntities.MAPLE_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        MAPLE_CHEST_BOAT = registerItem(func, "maple_chest_boat", (properties) -> new BoatItem(BOPEntities.MAPLE_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        REDWOOD_BOAT = registerItem(func, "redwood_boat", (properties) -> new BoatItem(BOPEntities.REDWOOD_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        REDWOOD_CHEST_BOAT = registerItem(func, "redwood_chest_boat", (properties) -> new BoatItem(BOPEntities.REDWOOD_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        MAHOGANY_BOAT = registerItem(func, "mahogany_boat", (properties) -> new BoatItem(BOPEntities.MAHOGANY_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        MAHOGANY_CHEST_BOAT = registerItem(func, "mahogany_chest_boat", (properties) -> new BoatItem(BOPEntities.MAHOGANY_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        JACARANDA_BOAT = registerItem(func, "jacaranda_boat", (properties) -> new BoatItem(BOPEntities.JACARANDA_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        JACARANDA_CHEST_BOAT = registerItem(func, "jacaranda_chest_boat", (properties) -> new BoatItem(BOPEntities.JACARANDA_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        PALM_BOAT = registerItem(func, "palm_boat", (properties) -> new BoatItem(BOPEntities.PALM_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        PALM_CHEST_BOAT = registerItem(func, "palm_chest_boat", (properties) -> new BoatItem(BOPEntities.PALM_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        WILLOW_BOAT = registerItem(func, "willow_boat", (properties) -> new BoatItem(BOPEntities.WILLOW_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        WILLOW_CHEST_BOAT = registerItem(func, "willow_chest_boat", (properties) -> new BoatItem(BOPEntities.WILLOW_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        DEAD_BOAT = registerItem(func, "dead_boat", (properties) -> new BoatItem(BOPEntities.DEAD_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        DEAD_CHEST_BOAT = registerItem(func, "dead_chest_boat", (properties) -> new BoatItem(BOPEntities.DEAD_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        MAGIC_BOAT = registerItem(func, "magic_boat", (properties) -> new BoatItem(BOPEntities.MAGIC_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        MAGIC_CHEST_BOAT = registerItem(func, "magic_chest_boat", (properties) -> new BoatItem(BOPEntities.MAGIC_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        UMBRAN_BOAT = registerItem(func, "umbran_boat", (properties) -> new BoatItem(BOPEntities.UMBRAN_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        UMBRAN_CHEST_BOAT = registerItem(func, "umbran_chest_boat", (properties) -> new BoatItem(BOPEntities.UMBRAN_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        HELLBARK_BOAT = registerItem(func, "hellbark_boat", (properties) -> new BoatItem(BOPEntities.HELLBARK_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        HELLBARK_CHEST_BOAT = registerItem(func, "hellbark_chest_boat", (properties) -> new BoatItem(BOPEntities.HELLBARK_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        EMPYREAL_BOAT = registerItem(func, "empyreal_boat", (properties) -> new BoatItem(BOPEntities.EMPYREAL_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
-        EMPYREAL_CHEST_BOAT = registerItem(func, "empyreal_chest_boat", (properties) -> new BoatItem(BOPEntities.EMPYREAL_CHEST_BOAT, properties), new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1));
+        ORIGIN_OAK_BOAT = registerItem(func, "origin_oak_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.ORIGIN_OAK_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        ORIGIN_OAK_CHEST_BOAT = registerItem(func, "origin_oak_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.ORIGIN_OAK_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        FIR_BOAT = registerItem(func, "fir_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.FIR_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        FIR_CHEST_BOAT = registerItem(func, "fir_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.FIR_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        PINE_BOAT = registerItem(func, "pine_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.PINE_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        PINE_CHEST_BOAT = registerItem(func, "pine_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.PINE_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        MAPLE_BOAT = registerItem(func, "maple_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.MAPLE_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        MAPLE_CHEST_BOAT = registerItem(func, "maple_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.MAPLE_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        REDWOOD_BOAT = registerItem(func, "redwood_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.REDWOOD_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        REDWOOD_CHEST_BOAT = registerItem(func, "redwood_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.REDWOOD_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        MAHOGANY_BOAT = registerItem(func, "mahogany_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.MAHOGANY_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        MAHOGANY_CHEST_BOAT = registerItem(func, "mahogany_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.MAHOGANY_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        JACARANDA_BOAT = registerItem(func, "jacaranda_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.JACARANDA_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        JACARANDA_CHEST_BOAT = registerItem(func, "jacaranda_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.JACARANDA_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        PALM_BOAT = registerItem(func, "palm_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.PALM_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        PALM_CHEST_BOAT = registerItem(func, "palm_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.PALM_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        WILLOW_BOAT = registerItem(func, "willow_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.WILLOW_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        WILLOW_CHEST_BOAT = registerItem(func, "willow_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.WILLOW_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        DEAD_BOAT = registerItem(func, "dead_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.DEAD_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        DEAD_CHEST_BOAT = registerItem(func, "dead_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.DEAD_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        MAGIC_BOAT = registerItem(func, "magic_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.MAGIC_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        MAGIC_CHEST_BOAT = registerItem(func, "magic_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.MAGIC_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        UMBRAN_BOAT = registerItem(func, "umbran_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.UMBRAN_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        UMBRAN_CHEST_BOAT = registerItem(func, "umbran_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.UMBRAN_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        HELLBARK_BOAT = registerItem(func, "hellbark_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.HELLBARK_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        HELLBARK_CHEST_BOAT = registerItem(func, "hellbark_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.HELLBARK_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        EMPYREAL_BOAT = registerItem(func, "empyreal_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.EMPYREAL_BOAT).dispensed(DispenseBehaviorIds.BOAT));
+        EMPYREAL_CHEST_BOAT = registerItem(func, "empyreal_chest_boat", BoatItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1).spawns(BOPEntities.EMPYREAL_CHEST_BOAT).dispensed(DispenseBehaviorIds.BOAT));
 
 
         // Register surface rules
@@ -524,8 +525,8 @@ public class ModItems
         HIGH_GRASS_PLANT = registerBlock(func, BOPBlocks.HIGH_GRASS_PLANT);
         CLOVER = registerBlock(func, BOPBlocks.CLOVER);
         HUGE_CLOVER_PETAL = registerBlock(func, BOPBlocks.HUGE_CLOVER_PETAL);
-        HUGE_LILY_PAD = registerBlock(func, BOPBlocks.HUGE_LILY_PAD, PlaceOnWaterBlockItem::new);
-        WATERLILY = registerBlock(func, BOPBlocks.WATERLILY, PlaceOnWaterBlockItem::new);
+        HUGE_LILY_PAD = registerBlock(func, BOPBlocks.HUGE_LILY_PAD, PlaceOnFluidBlockItem::new);
+        WATERLILY = registerBlock(func, BOPBlocks.WATERLILY, PlaceOnFluidBlockItem::new);
         DUNE_GRASS = registerBlock(func, BOPBlocks.DUNE_GRASS, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
         DESERT_GRASS = registerBlock(func, BOPBlocks.DESERT_GRASS, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
         DEAD_GRASS = registerBlock(func, BOPBlocks.DEAD_GRASS, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));

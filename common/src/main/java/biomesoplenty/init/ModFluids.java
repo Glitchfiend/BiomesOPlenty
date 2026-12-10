@@ -17,15 +17,28 @@ import static biomesoplenty.api.block.BOPFluids.*;
 
 public class ModFluids
 {
-    public static void registerFluids(BiConsumer<Identifier, Fluid> func)
+    public static void createFluids()
     {
-        FLOWING_BLOOD = (FlowingFluid)register(func, new BloodFluid.Flowing(), "flowing_blood");
-        BLOOD = register(func, new BloodFluid.Source(), "blood");
-        FLOWING_LIQUID_NULL = (FlowingFluid)register(func, new LiquidNullFluid.Flowing(), "flowing_liquid_null");
-        LIQUID_NULL = register(func, new LiquidNullFluid.Source(), "liquid_null");
+        if (BLOOD == null)
+        {
+            BLOOD = new BloodFluid();
+            FLOWING_BLOOD = BLOOD;
+        }
+        if (LIQUID_NULL == null)
+        {
+            LIQUID_NULL = new LiquidNullFluid();
+            FLOWING_LIQUID_NULL = LIQUID_NULL;
+        }
     }
 
-    private static Fluid register(BiConsumer<Identifier, Fluid> func, Fluid fluid, String name)
+    public static void registerFluids(BiConsumer<Identifier, Fluid> func)
+    {
+        createFluids();
+        register(func, BLOOD, "blood");
+        register(func, LIQUID_NULL, "liquid_null");
+    }
+
+    private static FlowingFluid register(BiConsumer<Identifier, Fluid> func, FlowingFluid fluid, String name)
     {
         func.accept(Identifier.fromNamespaceAndPath(BiomesOPlenty.MOD_ID, name), fluid);
         return fluid;
