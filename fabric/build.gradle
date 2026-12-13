@@ -22,13 +22,11 @@ loom {
     accessWidenerPath = project(":Common").file("src/main/resources/${mod_id}.accesswidener")
     runs {
         client {
-            client()
             setConfigName("Fabric Client")
             ideConfigGenerated(true)
             runDir("run")
         }
         server {
-            server()
             setConfigName("Fabric Server")
             ideConfigGenerated(true)
             runDir("run")

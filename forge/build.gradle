@@ -14,7 +14,7 @@ minecraft {
             workingDir = layout.projectDirectory.dir('run')
 
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
-            systemProperty 'forge.enabledGameTestNamespaces', 'examplemod'
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
 
         register('client') {
@@ -23,6 +23,20 @@ minecraft {
 
         register('server') {
             args '--nogui', "-mixin.config=${mod_id}.mixins.json", "-mixin.config=${mod_id}.forge.mixins.json"
+        }
+    }
+}
+
+fgtools.configure('slimelauncher') {
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+
+def forgePath = project.path
+rootProject.idea.project.settings.runConfigurations {
+    ['Client', 'Server'].each { side ->
+        "Forge ${side} (${forgePath})"(org.jetbrains.gradle.ext.Gradle) {
+            taskNames = ["${forgePath}:run${side}"]
+            projectPath = rootProject.projectDir.absolutePath
         }
     }
 }
