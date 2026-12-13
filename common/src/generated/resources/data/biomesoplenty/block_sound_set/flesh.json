@@ -1,0 +1,8 @@
+{
+  "break_sound": "minecraft:block.coral_block.break",
+  "fall_sound": "minecraft:block.coral_block.fall",
+  "hit_sound": "minecraft:block.coral_block.hit",
+  "pitch": 0.5,
+  "place_sound": "minecraft:block.coral_block.place",
+  "step_sound": "minecraft:block.coral_block.step"
+}

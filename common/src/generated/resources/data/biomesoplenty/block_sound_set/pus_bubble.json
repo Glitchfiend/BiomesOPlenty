@@ -1,0 +1,7 @@
+{
+  "break_sound": "biomesoplenty:block.pus_bubble.pop",
+  "fall_sound": "biomesoplenty:block.pus_bubble.pop",
+  "hit_sound": "biomesoplenty:block.pus_bubble.pop",
+  "place_sound": "minecraft:block.coral_block.place",
+  "step_sound": "biomesoplenty:block.pus_bubble.pop"
+}
