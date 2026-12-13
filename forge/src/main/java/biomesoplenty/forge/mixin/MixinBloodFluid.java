@@ -12,6 +12,11 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(BloodFluid.class)
 public abstract class MixinBloodFluid extends FlowingFluid
 {
+    protected MixinBloodFluid(Properties properties)
+    {
+        super(properties);
+    }
+
     @Override
     public net.minecraftforge.fluids.FluidType getFluidType()
     {

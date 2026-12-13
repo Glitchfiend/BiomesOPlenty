@@ -138,8 +138,8 @@ public class BayouTreeFeature extends BOPTreeFeature<BayouTreeConfiguration>
         int baseLeavesHeight = leavesHeight;
         if (leavesHeight < 3) {return false;}
 
-        leavesHeight = Mth.clamp(leavesHeight, 3, 5);
-        leavesHeight = Mth.clamp(leavesHeight + random.nextInt(3), 0, baseLeavesHeight);
+        leavesHeight = Math.clamp(leavesHeight, 3, 5);
+        leavesHeight = Math.clamp(leavesHeight + random.nextInt(3), 0, baseLeavesHeight);
 
         if (!this.checkSpace(world, startPos.above(), baseHeight, height, config))
         {

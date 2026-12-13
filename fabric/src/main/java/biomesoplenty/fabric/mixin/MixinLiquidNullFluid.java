@@ -13,9 +13,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Final;
@@ -39,26 +37,26 @@ public abstract class MixinLiquidNullFluid
     private void updateBuffer(ByteBuffer byteBuffer, int i, Vector4f vector4f, float f, float g, float h, float j, float k, float l) {}
 
     @Inject(method = "setupFog", at = @At("HEAD"), cancellable = true)
-    private void setupFog(Camera camera, int i, DeltaTracker deltaTracker, float f, ClientLevel level, CallbackInfoReturnable<FogData> cir)
+    private void setupFog(Camera camera, int i, DeltaTracker deltaTracker, float f, ClientLevel level, boolean shouldCreateBossFog, CallbackInfoReturnable<FogData> cir)
     {
         BlockPos blockPos = camera.blockPosition();
         FluidState fluidState = level.getFluidState(blockPos);
-        Fluid fluid = fluidState.getType();
 
         if (camera.position().y > blockPos.getY() + fluidState.getHeight(level, blockPos))
             return;
 
-        if (!BOPFluids.LIQUID_NULL.isSame(fluid))
+        if (!fluidState.is(BOPFluids.LIQUID_NULL))
             return;
 
         float h = (float)(i * 16);
 
         FogData fogData = new FogData();
 
-        float j = Mth.clamp(h / 10.0F, 4.0F, 64.0F);
+        float j = Math.clamp(h / 10.0F, 4.0F, 64.0F);
 
         fogData.renderDistanceStart = h - j;
         fogData.renderDistanceEnd = h;
+        fogData.shouldCreateBossFog = shouldCreateBossFog;
         fogData.environmentalStart = 0.1F;
         fogData.environmentalEnd = 2.5F;
 

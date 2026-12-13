@@ -6,7 +6,6 @@ package biomesoplenty.block.trees;
 
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.random.Weighted;
-import biomesoplenty.api.BOPAPI;
 import biomesoplenty.worldgen.feature.BOPTreeFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -36,8 +35,7 @@ public class BOPTreeGrowers
 
     private static TreeGrower register(String name, float secondaryChance, Optional<ResourceKey<Feature>> megaTree, Optional<ResourceKey<Feature>> secondaryMegaTree, Optional<ResourceKey<Feature>> tree, Optional<ResourceKey<Feature>> secondaryTree, Optional<ResourceKey<Feature>> flowers, Optional<ResourceKey<Feature>> secondaryFlowers)
     {
-        return new TreeGrower(String.format("%s:%s", BOPAPI.MOD_ID, name),
-                weighted(tree, secondaryTree, secondaryChance),
+        return new TreeGrower(weighted(tree, secondaryTree, secondaryChance),
                 weighted(megaTree, secondaryMegaTree, secondaryChance),
                 weighted(flowers, secondaryFlowers, secondaryChance),
                 tree.orElse(null));
@@ -45,8 +43,7 @@ public class BOPTreeGrowers
 
     private static TreeGrower register(String name, WeightedList<ResourceKey<Feature>> trees, WeightedList<ResourceKey<Feature>> megaTrees, WeightedList<ResourceKey<Feature>> flowers, Optional<ResourceKey<Feature>> tree)
     {
-        return new TreeGrower(String.format("%s:%s", BOPAPI.MOD_ID, name),
-                trees,
+        return new TreeGrower(trees,
                 megaTrees,
                 flowers,
                 tree.orElse(null));

@@ -5,8 +5,6 @@
 package biomesoplenty.block;
 
 import biomesoplenty.api.block.BOPBlocks;
-import biomesoplenty.api.block.BOPFluids;
-import biomesoplenty.api.item.BOPItems;
 import biomesoplenty.api.sound.BOPSounds;
 import biomesoplenty.init.ModParticles;
 import biomesoplenty.init.ModTags;
@@ -14,42 +12,27 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.InsideBlockEffectType;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 import javax.annotation.Nullable;
-import java.util.Optional;
 
-public abstract class BloodFluid extends FlowingFluid
+public class BloodFluid extends FlowingFluid
 {
-    @Override
-    public Fluid getFlowing() {
-        return BOPFluids.FLOWING_BLOOD;
-    }
-
-    @Override
-    public Fluid getSource() {
-        return BOPFluids.BLOOD;
-    }
-
-    @Override
-    public Item getBucket() {
-        return BOPItems.BLOOD_BUCKET;
+    public BloodFluid(Fluid.Properties properties)
+    {
+        super(properties);
     }
 
     @Override
@@ -75,10 +58,15 @@ public abstract class BloodFluid extends FlowingFluid
     }
 
     @Override
-    protected void beforeDestroyingBlock(LevelAccessor p_76450_, BlockPos p_76451_, BlockState p_76452_)
+    protected void entityInside(Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier)
     {
-        BlockEntity blockentity = p_76452_.hasBlockEntity() ? p_76450_.getBlockEntity(p_76451_) : null;
-        Block.dropResources(p_76452_, p_76450_, p_76451_, blockentity);
+        effectApplier.apply(InsideBlockEffectType.EXTINGUISH);
+    }
+
+    @Override
+    public double getFlowScale(Level level)
+    {
+        return 0.014;
     }
 
     @Override
@@ -93,11 +81,6 @@ public abstract class BloodFluid extends FlowingFluid
     }
 
     @Override
-    public boolean isSame(Fluid p_76456_) {
-        return p_76456_ == BOPFluids.BLOOD || p_76456_ == BOPFluids.FLOWING_BLOOD;
-    }
-
-    @Override
     public int getDropOff(LevelReader p_76469_) {
         return 1;
     }
@@ -108,46 +91,8 @@ public abstract class BloodFluid extends FlowingFluid
     }
 
     @Override
-    public boolean canBeReplacedWith(FluidState p_76458_, BlockGetter p_76459_, BlockPos p_76460_, Fluid p_76461_, Direction p_76462_)
+    public boolean canBeReplacedWith(FluidState p_76458_, BlockGetter p_76459_, BlockPos p_76460_, FluidState p_76461_, Direction p_76462_)
     {
         return p_76462_ == Direction.DOWN && !p_76461_.is(ModTags.Fluids.BLOOD);
-    }
-
-    @Override
-    protected float getExplosionResistance() {
-        return 100.0F;
-    }
-
-    @Override
-    public Optional<SoundEvent> getPickupSound() {
-        return Optional.of(SoundEvents.BUCKET_FILL);
-    }
-
-    public static class Flowing extends BloodFluid
-    {
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> p_76476_)
-        {
-            super.createFluidStateDefinition(p_76476_);
-            p_76476_.add(LEVEL);
-        }
-
-        public int getAmount(FluidState p_76480_) {
-            return p_76480_.getValue(LEVEL);
-        }
-
-        public boolean isSource(FluidState p_76478_) {
-            return false;
-        }
-    }
-
-    public static class Source extends BloodFluid
-    {
-        public int getAmount(FluidState p_76485_) {
-            return 8;
-        }
-
-        public boolean isSource(FluidState p_76483_) {
-            return true;
-        }
     }
 }

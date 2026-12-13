@@ -97,7 +97,7 @@ public class LargeRoseQuartzFeature implements Feature
                 else
                 {
                     int i = (int)((float)column$range.height() * this.maxColumnRadiusToCaveHeightRatio);
-                    int j = Mth.clamp(i, this.columnRadius.minInclusive(), this.columnRadius.maxInclusive());
+                    int j = Math.clamp(i, this.columnRadius.minInclusive(), this.columnRadius.maxInclusive());
                     int k = Mth.randomBetweenInclusive(random, this.columnRadius.minInclusive(), j);
                     LargeRoseQuartzFeature.LargeRoseQuartz largedripstonefeature$largedripstone = makeRoseQuartz(blockpos.atY(column$range.ceiling() - 1), false, random, k, this.stalactiteBluntness, this.heightScale);
                     LargeRoseQuartzFeature.LargeRoseQuartz largedripstonefeature$largedripstone1 = makeRoseQuartz(blockpos.atY(column$range.floor() + 1), true, random, k, this.stalagmiteBluntness, this.heightScale);

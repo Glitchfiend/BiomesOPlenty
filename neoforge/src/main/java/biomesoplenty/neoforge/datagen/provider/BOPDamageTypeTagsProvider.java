@@ -5,7 +5,6 @@
 package biomesoplenty.neoforge.datagen.provider;
 
 import biomesoplenty.api.damagesource.BOPDamageTypes;
-import biomesoplenty.core.BiomesOPlenty;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -19,7 +18,7 @@ public class BOPDamageTypeTagsProvider extends TagsProvider<DamageType>
 {
     public BOPDamageTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, Registries.DAMAGE_TYPE, lookupProvider, BiomesOPlenty.MOD_ID);
+        super(output, Registries.DAMAGE_TYPE, lookupProvider);
     }
 
     @Override

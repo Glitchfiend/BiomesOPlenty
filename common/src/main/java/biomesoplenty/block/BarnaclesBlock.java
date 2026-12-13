@@ -49,7 +49,7 @@ public class BarnaclesBlock extends MultifaceBlock implements SimpleWaterloggedB
     @Override
     public FluidState getFluidState(BlockState p_153311_)
     {
-        return p_153311_.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(p_153311_);
+        return p_153311_.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(p_153311_);
     }
 
     @Override

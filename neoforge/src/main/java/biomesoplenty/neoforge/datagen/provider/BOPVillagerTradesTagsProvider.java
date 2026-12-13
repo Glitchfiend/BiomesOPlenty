@@ -5,7 +5,6 @@
 package biomesoplenty.neoforge.datagen.provider;
 
 import biomesoplenty.api.entity.BOPVillagerTrades;
-import biomesoplenty.core.BiomesOPlenty;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -18,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 public class BOPVillagerTradesTagsProvider extends TagsProvider<VillagerTrade>
 {
     public BOPVillagerTradesTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.VILLAGER_TRADE, lookupProvider, BiomesOPlenty.MOD_ID);
+        super(output, Registries.VILLAGER_TRADE, lookupProvider);
     }
 
     @Override

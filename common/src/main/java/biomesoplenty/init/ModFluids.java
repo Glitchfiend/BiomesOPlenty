@@ -7,8 +7,11 @@ package biomesoplenty.init;
 import biomesoplenty.block.BloodFluid;
 import biomesoplenty.block.LiquidNullFluid;
 import biomesoplenty.core.BiomesOPlenty;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
 
 import java.util.function.BiConsumer;
@@ -19,15 +22,18 @@ public class ModFluids
 {
     public static void registerFluids(BiConsumer<Identifier, Fluid> func)
     {
-        FLOWING_BLOOD = (FlowingFluid)register(func, new BloodFluid.Flowing(), "flowing_blood");
-        BLOOD = register(func, new BloodFluid.Source(), "blood");
-        FLOWING_LIQUID_NULL = (FlowingFluid)register(func, new LiquidNullFluid.Flowing(), "flowing_liquid_null");
-        LIQUID_NULL = register(func, new LiquidNullFluid.Source(), "liquid_null");
+        BLOOD = register(func, new BloodFluid(Fluid.Properties.of().bucketItem(itemId("blood_bucket")).soundEvent(SoundEvents.BUCKET_FILL).explosionResistance(100.0F).drag(0.8F).fallDistanceMultiplier(0.0F).pathfindable()), "blood");
+        LIQUID_NULL = register(func, new LiquidNullFluid(Fluid.Properties.of().bucketItem(itemId("liquid_null_bucket")).soundEvent(SoundEvents.BUCKET_FILL).explosionResistance(100.0F).drag(0.8F).fallDistanceMultiplier(0.0F).pathfindable()), "liquid_null");
     }
 
-    private static Fluid register(BiConsumer<Identifier, Fluid> func, Fluid fluid, String name)
+    private static <T extends Fluid> T register(BiConsumer<Identifier, Fluid> func, T fluid, String name)
     {
         func.accept(Identifier.fromNamespaceAndPath(BiomesOPlenty.MOD_ID, name), fluid);
         return fluid;
+    }
+
+    private static ResourceKey<Item> itemId(String name)
+    {
+        return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BiomesOPlenty.MOD_ID, name));
     }
 }
