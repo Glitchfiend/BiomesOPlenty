@@ -486,6 +486,7 @@ public class BOPItems
     public static Item HUGE_CLOVER_PETAL;
     public static Item HUGE_LILY_PAD;
     public static Item WATERLILY;
+    public static Item SWAMPWEED;
 
     public static Item DUNE_GRASS;
     public static Item DESERT_GRASS;

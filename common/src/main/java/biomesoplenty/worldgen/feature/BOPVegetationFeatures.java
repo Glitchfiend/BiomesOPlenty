@@ -87,6 +87,7 @@ public class BOPVegetationFeatures
     public static final ResourceKey<Feature> PATCH_REED = BOPFeatureUtils.createKey("patch_reed");
     public static final ResourceKey<Feature> PATCH_SEA_OATS = BOPFeatureUtils.createKey("patch_sea_oats");
     public static final ResourceKey<Feature> PATCH_SPROUTS = BOPFeatureUtils.createKey("patch_sprouts");
+    public static final ResourceKey<Feature> PATCH_SWAMPWEED = BOPFeatureUtils.createKey("patch_swampweed");
     public static final ResourceKey<Feature> PATCH_TALL_LAVENDER = BOPFeatureUtils.createKey("patch_tall_lavender");
     public static final ResourceKey<Feature> PATCH_TALL_WHITE_LAVENDER = BOPFeatureUtils.createKey("patch_tall_white_lavender");
     public static final ResourceKey<Feature> PATCH_TINY_CACTUS = BOPFeatureUtils.createKey("patch_tiny_cactus");
@@ -298,6 +299,7 @@ public class BOPVegetationFeatures
         register(context, BOPVegetationFeatures.PATCH_REED, new SimpleBlockFeature(BlockStateProvider.of(BOPBlocks.REED)));
         register(context, BOPVegetationFeatures.PATCH_SEA_OATS, new SimpleBlockFeature(BlockStateProvider.of(BOPBlocks.SEA_OATS)));
         register(context, BOPVegetationFeatures.PATCH_SPROUTS, new SimpleBlockFeature(BlockStateProvider.of(BOPBlocks.SPROUT)));
+        register(context, BOPVegetationFeatures.PATCH_SWAMPWEED, new SimpleBlockFeature(BlockStateProvider.of(BOPBlocks.SWAMPWEED)));
         register(context, BOPVegetationFeatures.PATCH_TALL_LAVENDER, new SimpleBlockFeature(BlockStateProvider.of(BOPBlocks.TALL_LAVENDER)));
         register(context, BOPVegetationFeatures.PATCH_TALL_WHITE_LAVENDER, new SimpleBlockFeature(new WeightedStateProvider(WeightedList.<BlockState>builder().add(BOPBlocks.TALL_WHITE_LAVENDER.defaultBlockState(), 3).add(BOPBlocks.WHITE_LAVENDER.defaultBlockState(), 1).build())));
         register(context, BOPVegetationFeatures.PATCH_TINY_CACTUS, new SimpleBlockFeature(BlockStateProvider.of(BOPBlocks.TINY_CACTUS)));

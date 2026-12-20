@@ -150,7 +150,7 @@ public class ModClient
         //Foliage Coloring
         event.register(List.of(BlockTintSources.foliage()),
                 BOPBlocks.FLOWERING_OAK_LEAVES, BOPBlocks.PINE_LEAVES, BOPBlocks.MAHOGANY_LEAVES, BOPBlocks.PALM_LEAVES, BOPBlocks.WILLOW_LEAVES,
-                BOPBlocks.WILLOW_VINE, BOPBlocks.BRAMBLE_LEAVES);
+                BOPBlocks.WILLOW_VINE, BOPBlocks.BRAMBLE_LEAVES, BOPBlocks.SWAMPWEED);
 
         //Dry Foliage Coloring
         event.register(List.of(BlockTintSources.dryFoliage()),

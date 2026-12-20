@@ -481,6 +481,7 @@ public class BOPBlocks
     public static Block HUGE_CLOVER_PETAL;
     public static Block HUGE_LILY_PAD;
     public static Block WATERLILY;
+    public static Block SWAMPWEED;
 
     public static Block DUNE_GRASS;
     public static Block DESERT_GRASS;

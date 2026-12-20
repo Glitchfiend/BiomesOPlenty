@@ -1,4 +1,4 @@
-// 26.4	2026-12-13T11:24:26.486753	biomesoplenty-global/Model Definitions
+// 26.4.1	2026-12-20T02:36:22.8907273	biomesoplenty-global/Model Definitions
 ef825e35efad633064affe44eb03aeb0bea76715 assets/biomesoplenty/blockstates/black_flower_petal_block.json
 a9fe8be3aab87a38a4648b43f43f48684f83f1c1 assets/biomesoplenty/blockstates/black_sand.json
 3670b788e3f8e8154db2b0cb2a4eec8d1d92ce02 assets/biomesoplenty/blockstates/black_sandstone.json
@@ -823,6 +823,7 @@ cbf8b23053aeb820cbe3a73f3035253632d7d9ef assets/biomesoplenty/items/stripped_pal
 d677dadf938ed9eb52b187930c0618f72be333cd assets/biomesoplenty/items/stripped_umbran_wood.json
 0d0b207e6d77c78623ffd991b0cd1ef63462e656 assets/biomesoplenty/items/stripped_willow_log.json
 b6299e378c32d8c1d466bb61085de982177b4cd0 assets/biomesoplenty/items/stripped_willow_wood.json
+99549e7c2debf708a76ae95ebea866a23c4b8c28 assets/biomesoplenty/items/swampweed.json
 22190798cb7f84ea91be3b7aa22bf736b57d7c1b assets/biomesoplenty/items/tall_lavender.json
 51ff5f4e98ccc0de870ab8c57cdfc95683586fa7 assets/biomesoplenty/items/tall_white_lavender.json
 8ba85d880b73ac95631253281fcba1089c6808cc assets/biomesoplenty/items/tiny_cactus.json
@@ -2004,6 +2005,7 @@ ee1cd0342cfd8ce33d5752b5d6921b7f75bacfc9 assets/biomesoplenty/models/item/redwoo
 f78558ae05a6f205623a334f6f0c2b21eefb115c assets/biomesoplenty/models/item/spider_egg.json
 5f95e93926e10d07d4ecd0a6d42dbb69a7911710 assets/biomesoplenty/models/item/sprout.json
 bc078ccfc455295a4bad804b92e33e894bc20894 assets/biomesoplenty/models/item/stringy_cobweb.json
+016d72f19207ef74f329fbd5b90626b751876f5a assets/biomesoplenty/models/item/swampweed.json
 b23ab1211104d7539182331aea8d31329021b7f7 assets/biomesoplenty/models/item/tall_lavender.json
 a9296cec6837d67d1e63435ad4648a6b94022fb5 assets/biomesoplenty/models/item/tall_white_lavender.json
 0e4b4f1ec813d3a8a7d0fe37307d5c5463576967 assets/biomesoplenty/models/item/tiny_cactus.json

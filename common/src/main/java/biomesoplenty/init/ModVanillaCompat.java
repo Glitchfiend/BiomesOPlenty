@@ -368,6 +368,7 @@ public class ModVanillaCompat
         //registerCompostable(ContextIntProviders.COMPOSTABLE_MEDIUM, BOPBlocks.VOIDCAP);
         registerCompostable(ContextIntProviders.COMPOSTABLE_MEDIUM, BOPBlocks.GLOWING_MOSS_BLOCK);
         registerCompostable(ContextIntProviders.COMPOSTABLE_MEDIUM, BOPBlocks.HUGE_LILY_PAD);
+        registerCompostable(ContextIntProviders.COMPOSTABLE_MEDIUM, BOPBlocks.SWAMPWEED);
 
     }
 

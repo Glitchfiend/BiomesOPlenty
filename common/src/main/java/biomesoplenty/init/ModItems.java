@@ -527,6 +527,7 @@ public class ModItems
         HUGE_CLOVER_PETAL = registerBlock(func, BOPBlocks.HUGE_CLOVER_PETAL);
         HUGE_LILY_PAD = registerBlock(func, BOPBlocks.HUGE_LILY_PAD, PlaceOnFluidBlockItem::new);
         WATERLILY = registerBlock(func, BOPBlocks.WATERLILY, PlaceOnFluidBlockItem::new);
+        SWAMPWEED = registerBlock(func, BOPBlocks.SWAMPWEED, PlaceOnFluidBlockItem::new);
         DUNE_GRASS = registerBlock(func, BOPBlocks.DUNE_GRASS, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
         DESERT_GRASS = registerBlock(func, BOPBlocks.DESERT_GRASS, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
         DEAD_GRASS = registerBlock(func, BOPBlocks.DEAD_GRASS, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));

@@ -507,6 +507,7 @@ public class BOPBlockLoot extends BlockLootSubProvider
         this.add(BOPBlocks.HUGE_CLOVER_PETAL, (p_251652_) -> { return createShearsOnlyDrop(p_251652_); });
         this.add(BOPBlocks.HUGE_LILY_PAD, (p_250918_) -> { return this.createSinglePropConditionTable(p_250918_, HugeLilyPadBlock.QUARTER, QuarterProperty.SOUTH_WEST); });
         this.dropSelf(BOPBlocks.WATERLILY);
+        this.add(BOPBlocks.SWAMPWEED, (p_251652_) -> { return createShearsOnlyDrop(p_251652_); });
 
         this.add(BOPBlocks.DUNE_GRASS, (p_251652_) -> { return createShearsOnlyDrop(p_251652_); });
         this.add(BOPBlocks.DESERT_GRASS, (p_251652_) -> { return createShearsOnlyDrop(p_251652_); });

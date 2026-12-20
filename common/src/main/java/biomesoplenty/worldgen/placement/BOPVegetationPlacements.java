@@ -76,6 +76,7 @@ public class BOPVegetationPlacements
     public static final ResourceKey<PlacedFeature> PATCH_SPROUTS_5 = BOPPlacementUtils.createKey("patch_sprouts_5");
     public static final ResourceKey<PlacedFeature> PATCH_SPROUTS_10 = BOPPlacementUtils.createKey("patch_sprouts_10");
     public static final ResourceKey<PlacedFeature> PATCH_SPROUTS_15 = BOPPlacementUtils.createKey("patch_sprouts_15");
+    public static final ResourceKey<PlacedFeature> PATCH_SWAMPWEED = BOPPlacementUtils.createKey("patch_swampweed");
     public static final ResourceKey<PlacedFeature> PATCH_TALL_GRASS_6 = BOPPlacementUtils.createKey("patch_tall_grass_6");
     public static final ResourceKey<PlacedFeature> PATCH_TALL_GRASS_12 = BOPPlacementUtils.createKey("patch_tall_grass_12");
     public static final ResourceKey<PlacedFeature> PATCH_TALL_GRASS_24 = BOPPlacementUtils.createKey("patch_tall_grass_24");
@@ -237,6 +238,7 @@ public class BOPVegetationPlacements
         final Holder<Feature> PATCH_LARGE_FERN = configuredFeatureGetter.getOrThrow(VegetationFeatures.LARGE_FERN);
         final Holder<Feature> PATCH_SEA_OATS = configuredFeatureGetter.getOrThrow(BOPVegetationFeatures.PATCH_SEA_OATS);
         final Holder<Feature> PATCH_SPROUTS = configuredFeatureGetter.getOrThrow(BOPVegetationFeatures.PATCH_SPROUTS);
+        final Holder<Feature> PATCH_SWAMPWEED = configuredFeatureGetter.getOrThrow(BOPVegetationFeatures.PATCH_SWAMPWEED);
         final Holder<Feature> PATCH_TALL_GRASS = configuredFeatureGetter.getOrThrow(VegetationFeatures.TALL_GRASS);
         final Holder<Feature> PATCH_TALL_LAVENDER = configuredFeatureGetter.getOrThrow(BOPVegetationFeatures.PATCH_TALL_LAVENDER);
         final Holder<Feature> PATCH_TALL_WHITE_LAVENDER = configuredFeatureGetter.getOrThrow(BOPVegetationFeatures.PATCH_TALL_WHITE_LAVENDER);
@@ -394,6 +396,7 @@ public class BOPVegetationPlacements
         register(context, BOPVegetationPlacements.PATCH_SPROUTS_5, PATCH_SPROUTS, Util.copyAndAdd(VegetationPlacements.worldSurfaceSquaredWithCount(1), new PlacementModifier[]{CountPlacement.of(96), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)}));
         register(context, BOPVegetationPlacements.PATCH_SPROUTS_10, PATCH_SPROUTS, Util.copyAndAdd(VegetationPlacements.worldSurfaceSquaredWithCount(2), new PlacementModifier[]{CountPlacement.of(96), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)}));
         register(context, BOPVegetationPlacements.PATCH_SPROUTS_15, PATCH_SPROUTS, Util.copyAndAdd(VegetationPlacements.worldSurfaceSquaredWithCount(6), new PlacementModifier[]{CountPlacement.of(96), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)}));
+        register(context, BOPVegetationPlacements.PATCH_SWAMPWEED, PATCH_SWAMPWEED, Util.copyAndAdd(VegetationPlacements.worldSurfaceSquaredWithCount(25), new PlacementModifier[]{CountPlacement.of(32), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)}));
         register(context, BOPVegetationPlacements.PATCH_TALL_GRASS_6, PATCH_TALL_GRASS, new PlacementModifier[]{RarityFilter.onAverageOnceEvery(8), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome(), CountPlacement.of(96), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)});
         register(context, BOPVegetationPlacements.PATCH_TALL_GRASS_12, PATCH_TALL_GRASS, new PlacementModifier[]{RarityFilter.onAverageOnceEvery(6), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome(), CountPlacement.of(96), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)});
         register(context, BOPVegetationPlacements.PATCH_TALL_GRASS_24, PATCH_TALL_GRASS, new PlacementModifier[]{RarityFilter.onAverageOnceEvery(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome(), CountPlacement.of(96), OffsetPlacement.ofTriangle(7, 3), BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)});

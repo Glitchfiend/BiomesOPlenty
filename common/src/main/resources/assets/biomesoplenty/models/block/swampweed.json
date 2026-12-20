@@ -1,0 +1,35 @@
+{
+    "ambientocclusion": false,
+    "textures": {
+        "particle": "biomesoplenty:block/swampweed",
+        "top": "biomesoplenty:block/swampweed",
+		"cross": "biomesoplenty:block/swampweed_roots"
+    },
+    "elements": [
+        {   "from": [  0, 0,  0 ],
+            "to":   [ 16, 0, 16 ],
+            "faces": {
+              "down":  { "uv": [  0, 16, 16,  0 ], "texture": "#top", "tintindex": 0 },
+                "up":  { "uv": [  0,  0, 16, 16 ], "texture": "#top", "tintindex": 0 }
+            }
+        },
+		{   "from": [ 0.8, -16, 8 ],
+            "to": [ 15.2, 0, 8 ],
+            "rotation": { "origin": [ 8, 8, 8 ], "axis": "y", "angle": 45, "rescale": true },
+            "shade_direction_override": "up",
+            "faces": {
+                "north": { "uv": [ 0, 0, 16, 16 ], "texture": "#cross", "tintindex": 0 },
+                "south": { "uv": [ 0, 0, 16, 16 ], "texture": "#cross", "tintindex": 0 }
+            }
+        },
+        {   "from": [ 8, -16, 0.8 ],
+            "to": [ 8, 0, 15.2 ],
+            "rotation": { "origin": [ 8, 8, 8 ], "axis": "y", "angle": 45, "rescale": true },
+            "shade_direction_override": "up",
+            "faces": {
+                "west": { "uv": [ 0, 0, 16, 16 ], "texture": "#cross", "tintindex": 0 },
+                "east": { "uv": [ 0, 0, 16, 16 ], "texture": "#cross", "tintindex": 0 }
+            }
+        }
+    ]
+}

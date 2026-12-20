@@ -1,4 +1,4 @@
-// 26.4	2026-12-13T11:24:26.4801588	biomesoplenty-global/Registries for Reloadable (biomesoplenty[0]): [biomesoplenty]
+// 26.4.1	2026-12-20T02:36:52.615023	biomesoplenty-global/Registries for Reloadable (biomesoplenty[0]): [biomesoplenty]
 09172eaf577fdb10f43645cf3ad7ee8fc897242d data/biomesoplenty/advancement/recipes/building_blocks/algal_end_stone.json
 56e0d5351257dd50fe9c19621adac0628827181b data/biomesoplenty/advancement/recipes/building_blocks/black_sandstone.json
 6b903b01b876a899e5ce0cc8a56b4649d74cf572 data/biomesoplenty/advancement/recipes/building_blocks/black_sandstone_slab.json
@@ -814,6 +814,7 @@ c0caa648dc7052be21564ea6c10393e22a40c016 data/biomesoplenty/loot_table/blocks/st
 cd26d445cc9ebc02df6e4942590bd1fb079d460f data/biomesoplenty/loot_table/blocks/stripped_umbran_wood.json
 ec216ea155f267f12aa44289c0ee2d83010a6ea7 data/biomesoplenty/loot_table/blocks/stripped_willow_log.json
 027c3be71c2b5464ffe4dc059112eb48d7a334a0 data/biomesoplenty/loot_table/blocks/stripped_willow_wood.json
+21eb00fa18c2bd198757c5cb3df7c3a85eb98bd0 data/biomesoplenty/loot_table/blocks/swampweed.json
 923bf55c66b69d96df1140427964ce43df97659f data/biomesoplenty/loot_table/blocks/tall_lavender.json
 b5ce10f29ea6947f43f527517a468451c345721f data/biomesoplenty/loot_table/blocks/tall_white_lavender.json
 e9afa4a100ba0440f1090eddfca4749ea18bd5c9 data/biomesoplenty/loot_table/blocks/tiny_cactus.json

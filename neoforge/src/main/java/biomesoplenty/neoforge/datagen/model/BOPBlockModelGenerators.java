@@ -297,6 +297,7 @@ public class BOPBlockModelGenerators extends BlockModelGenerators
         // Foliage
         this.registerSimpleFlatItemModel(BOPBlocks.MAPLE_LEAF_LITTER);
         this.createTintedItemModel(BOPBlocks.SPROUT, new GrassColorSource());
+        this.createTintedItemModel(BOPBlocks.SWAMPWEED, ItemModelUtils.constantTint(-12012264));
         this.createTintedItemModel(BOPBlocks.BRAMBLE_LEAVES, ItemModelUtils.constantTint(-12012264));
         this.registerSimpleFlatItemModel(BOPBlocks.DUNE_GRASS);
         this.registerSimpleFlatItemModel(BOPBlocks.DEAD_GRASS);

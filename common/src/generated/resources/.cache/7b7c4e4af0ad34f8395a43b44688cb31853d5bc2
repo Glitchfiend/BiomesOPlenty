@@ -1,4 +1,4 @@
-// 26.4	2026-12-13T11:25:26.4113702	biomesoplenty-global/Registries for World (biomesoplenty[0]): [biomesoplenty]
+// 26.4.1	2026-12-20T03:22:25.384405	biomesoplenty-global/Registries for World (biomesoplenty[0]): [biomesoplenty]
 297ac7a737a0c798ca801b51d723935e3755262d data/biomesoplenty/block_sound_set/dried_salt.json
 57cd08f94d95204a04aa9b4d3b11a44de3704644 data/biomesoplenty/block_sound_set/flesh.json
 248c4d2c2ed372acfc1a0a2440ece89e682ed1d1 data/biomesoplenty/block_sound_set/pus_bubble.json
@@ -86,7 +86,7 @@ e9e8bf11f04e8185321a0f91ecae6a59f193b2d4 data/biomesoplenty/villager_trade/wande
 05695a838e47d739bb2d3f018772ddb7f6013c8c data/biomesoplenty/villager_trade/wandering_trader/willow_vine.json
 1ea4008354fd0b63b8dc2a27c84edec2b41cd984 data/biomesoplenty/villager_trade/wandering_trader/wilted_lily.json
 6cc12fa1d292f839b68ac990a75fc101eebd6a6e data/biomesoplenty/worldgen/biome/auroral_garden.json
-bfec52cc87e72de8d6d86b9d1831796ff2349714 data/biomesoplenty/worldgen/biome/bayou.json
+59c089ca3bd73296a4dff9002936c14b5c57adbf data/biomesoplenty/worldgen/biome/bayou.json
 2c91640109293446ad03a39123b63a706e0acd2d data/biomesoplenty/worldgen/biome/bog.json
 9168adad0d7e08045fab65dc4b27b7f1faa0d8f1 data/biomesoplenty/worldgen/biome/cold_desert.json
 d3aa701e7ed5ef596e039bdcd4f57fbbb122c504 data/biomesoplenty/worldgen/biome/coniferous_forest.json
@@ -350,6 +350,7 @@ d65ce437bced380c12caf8816297325517ed5c72 data/biomesoplenty/worldgen/feature/pat
 770de6378f0d1db8542aac8bdaaa944de96bae6a data/biomesoplenty/worldgen/feature/patch_reed.json
 ec643eaf3490bc78940780f5ed9cdb69b00d8e3c data/biomesoplenty/worldgen/feature/patch_sea_oats.json
 c4146d81ec5b292f981f0c70cc978724678cc8f3 data/biomesoplenty/worldgen/feature/patch_sprouts.json
+457dd64aa385ec17e9e4590506b94010d31906a4 data/biomesoplenty/worldgen/feature/patch_swampweed.json
 96783875d1a12b53daed88961b220f87a7b86732 data/biomesoplenty/worldgen/feature/patch_tall_lavender.json
 74715ce3c5d8da1b1a5221cde88dc2f0baa00f3c data/biomesoplenty/worldgen/feature/patch_tall_white_lavender.json
 012db765aa98fa7bdc53ed76e9d2917fe5b7aca9 data/biomesoplenty/worldgen/feature/patch_tiny_cactus.json
@@ -684,6 +685,7 @@ b5f1b2644259bcd3e6a9fa02139652f494126702 data/biomesoplenty/worldgen/placed_feat
 3be81283a3a0e93c898e14fc3acb33e4e2a4d0d0 data/biomesoplenty/worldgen/placed_feature/patch_sprouts_10.json
 80da64663eee6e22b1de4d5ea05bf421a2870a50 data/biomesoplenty/worldgen/placed_feature/patch_sprouts_15.json
 0bd6b480991d028d869f66befa85fae1faef1577 data/biomesoplenty/worldgen/placed_feature/patch_sprouts_5.json
+c7b44b97120be4378fffaec44cf01ed69696dcd3 data/biomesoplenty/worldgen/placed_feature/patch_swampweed.json
 b6a03ab4b122f618410c7a06a160abc75c617b97 data/biomesoplenty/worldgen/placed_feature/patch_tall_grass_12.json
 a5266b9f21a9ac4d773015fb263e3e8a291d8b60 data/biomesoplenty/worldgen/placed_feature/patch_tall_grass_128.json
 8586da82fc93feff29625ff5e1da5cbca983843d data/biomesoplenty/worldgen/placed_feature/patch_tall_grass_24.json
